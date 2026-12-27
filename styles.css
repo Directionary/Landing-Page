@@ -234,7 +234,7 @@ p:last-child { margin-bottom: 0; }
 .terms-list > div:first-child, .people > div:first-child { padding-top: 0; }
 .terms-list > div:last-child, .people > div:last-child { padding-bottom: 0; }
 .terms-list > div + div, .people > div + div { border-top: 1px solid var(--border); }
-@media (min-width: 40rem) { .terms-list > div, .people > div { grid-template-columns: 10rem minmax(0, 1fr); } }
+@media (min-width: 40rem) { .terms-list > div, .people > div { grid-template-columns: 10rem minmax(0, 1fr); } .people > div { grid-template-columns: 13rem minmax(0, 1fr); } }
 .terms-list dt { font-weight: 600; }
 .terms-list dd { margin: 0; color: var(--muted); }
 .terms-list .q { color: var(--text); font-weight: 500; }
@@ -303,7 +303,6 @@ p:last-child { margin-bottom: 0; }
 .people { margin: 0; }
 .people dt { font-weight: 600; }
 .people dd { margin: 0; color: var(--text-2); }
-.closing-note { margin-top: var(--sp-3); color: var(--muted); font-size: 0.9375rem; }
 .person-link { font-weight: 600; }
 
 /* ---------- Footer ---------- */
@@ -346,3 +345,18 @@ body { overflow-wrap: break-word; }
 }
 
 @media print { .theme-toggle, .skip-link { display: none; } }
+
+/* Unresolved wording in provisional legal drafts */
+.tbc { padding: 0 0.25rem; border: 1px dashed var(--border-strong); border-radius: 4px; background: var(--bg-alt); color: var(--text); }
+.pending ul { margin: 0; padding-left: 1.25rem; }
+.pending li { margin-bottom: 0.25rem; color: var(--muted); font-size: 0.9375rem; }
+
+/* NUS origin wording (pending approval) */
+.origins-h { margin: 1.5rem 0 0.5rem; }
+.footer-credit { margin-top: 0.75rem; font-size: 0.875rem; }
+.footer-credit abbr { text-decoration: none; }
+
+/* prelaunch:start */
+.prelaunch { background: var(--bg-alt); border-bottom: 1px solid var(--border); }
+.prelaunch p { margin-block: 0; padding-block: 0.5rem; max-width: calc(var(--max) + 2 * var(--gutter)); color: var(--text-2); font-size: 0.875rem; line-height: 1.5; text-align: center; }
+/* prelaunch:end */

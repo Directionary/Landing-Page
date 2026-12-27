@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Privacy Policy — Directionary</title>
-  <meta name="description" content="Draft privacy policy for the Directionary app. Details are being confirmed before public release." />
+  <meta name="description" content="Privacy policy for the Directionary app." />
   <link rel="canonical" href="https://directionary.app/privacy/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Privacy Policy — Directionary" />
-  <meta property="og:description" content="Draft privacy policy for the Directionary app. Details are being confirmed before public release." />
+  <meta property="og:description" content="Privacy policy for the Directionary app." />
   <meta property="og:url" content="https://directionary.app/privacy/" />
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
@@ -19,6 +19,11 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <!-- prelaunch:start -->
+  <aside class="prelaunch" aria-label="Pre-launch notice">
+    <p class="wrap"><strong>Pre-launch review</strong> — Directionary is undergoing final checks before release. Some information may still change.</p>
+  </aside>
+  <!-- prelaunch:end -->
 
   <header class="site-header">
     <div class="wrap bar">
@@ -43,40 +48,78 @@
   <main id="main">
     <div class="wrap page-head">
       <h1>Privacy Policy</h1>
-      <p class="lede">How Directionary handles personal information. This page is still being prepared.</p>
+      <p class="lede">How personal data is handled in Directionary.</p>
     </div>
     <div class="wrap doc">
-      <div class="notice doc-notice"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M160-400v-80h280v80H160Zm0-160v-80h440v80H160Zm0-160v-80h440v80H160Zm360 560v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q8 9 12.5 20t4.5 22q0 11-4 22.5T863-380L643-160H520Zm300-263-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z"/></svg><div><h2>Draft, not in force</h2><p>This page sets out the structure of the Privacy Policy. It does not yet describe how Directionary handles data, and nothing here should be relied on. Each section marked “To be confirmed” needs confirmed information and review before the app is released. Questions: <a href="mailto:directionary@guidedogs.org.sg">directionary@guidedogs.org.sg</a>.</p></div></div>
       <div class="prose">
-          <section id="responsible" aria-labelledby="responsible-h"><h2 id="responsible-h">Who is responsible</h2>
-<div class="pending"><span class="tag">To be confirmed</span><p>The legal operator of Directionary and the organisation responsible for personal data. Directionary is developed in collaboration with Guide Dogs Singapore; this page does not state who the legal operator is.</p></div>
+          <section id="who" aria-labelledby="who-h"><h2 id="who-h">Who is responsible</h2>
+            <p>This policy explains how personal data is handled when you use the Directionary app and this website.</p>
+            <p>Guide Dogs Singapore (GDS) operates Directionary and is responsible for handling personal data.</p>
           </section>
-          <section id="registration" aria-labelledby="registration-h"><h2 id="registration-h">Information collected at registration</h2>
-<div class="pending"><span class="tag">To be confirmed</span><p>What is collected when you register, such as an email address and username, and why.</p></div>
+          <section id="collect" aria-labelledby="collect-h"><h2 id="collect-h">What data we collect</h2>
+            <p>When you use Directionary, we collect and process:</p>
+            <ul>
+              <li><strong>Account information:</strong> Your email address and username. Password authentication is managed by Firebase Authentication, and Directionary does not directly access your password.</li>
+              <li><strong>Location information:</strong> Your device’s GPS location when you use nearby place search. Location information is sent to Google Maps to perform the search. Directionary does not save this search location on your device.</li>
+              <li><strong>Route information:</strong> Starting and ending locations, route descriptions, GPS points and navigation steps. We also collect saved routes, bookmarks, search history and photos you upload.</li>
+              <li><strong>Crash information:</strong> Error information and stack traces collected through Firebase Crashlytics in release versions of the app.</li>
+            </ul>
+            <p>Directionary does not currently collect analytics tracking events.</p>
           </section>
-          <section id="routes" aria-labelledby="routes-h"><h2 id="routes-h">Routes and contributions</h2>
-<div class="pending"><span class="tag">To be confirmed</span><p>How routes, directions, clues and landmarks that people contribute are stored, shown to others and attributed.</p></div>
+          <section id="use" aria-labelledby="use-h"><h2 id="use-h">How we use personal data</h2>
+            <p>We use personal data to:</p>
+            <ul>
+              <li>register and manage your account;</li>
+              <li>save and manage your personal routes and bookmarks;</li>
+              <li>show routes you contribute to the community;</li>
+              <li>provide nearby place searches;</li>
+              <li>respond to your feedback, enquiries and route reports;</li>
+              <li>identify and fix technical issues; and</li>
+              <li>keep the app working and secure.</li>
+            </ul>
           </section>
-          <section id="location" aria-labelledby="location-h"><h2 id="location-h">Location information</h2>
-<div class="pending"><span class="tag">To be confirmed</span><p>Whether the app collects location data and, if so, when, why and how it is used.</p></div>
+          <section id="routes" aria-labelledby="routes-h"><h2 id="routes-h">Routes you share</h2>
+            <p><strong>Routes are private when first created and can only be viewed by you.</strong></p>
+            <p>If you choose to publish a route, it becomes visible to all Directionary users, along with your username.</p>
+            <p>Published routes may contain starting and ending locations, GPS points, descriptions and navigation steps. Please do not include your home address, other people’s personal information or other private locations.</p>
+            <p>Routes come from community members and may be incomplete, inaccurate or out of date. See the <a href="/terms/">Terms of Use</a> for the safety limits.</p>
           </section>
-          <section id="feedback" aria-labelledby="feedback-h"><h2 id="feedback-h">Feedback and bug reports</h2>
-<div class="pending"><span class="tag">To be confirmed</span><p>What information is included when you send feedback or a bug report.</p></div>
+          <section id="sharing" aria-labelledby="sharing-h"><h2 id="sharing-h">Hosting and third-party services</h2>
+            <p>Directionary uses Google Firebase to store and manage application data, with its database configured in Singapore.</p>
+            <p>The app uses:</p>
+            <ul>
+              <li>Firebase Authentication for user authentication;</li>
+              <li>Google Maps for nearby place searches; and</li>
+              <li>Firebase Crashlytics for crash reporting in release versions of the app.</li>
+            </ul>
+            <p>These services are provided by Google and may process information necessary for their respective functions.</p>
           </section>
-          <section id="providers" aria-labelledby="providers-h"><h2 id="providers-h">Authentication and third-party providers</h2>
-<div class="pending"><span class="tag">To be confirmed</span><p>The sign-in service and any other providers that process data, and what each receives.</p></div>
+          <section id="storage" aria-labelledby="storage-h"><h2 id="storage-h">How long we keep data</h2>
+            <p>You can remove individual items such as saved routes, stars, photos and search history through the app.</p>
+            <p>We keep account and route information while your account is active. When an account deletion request is completed, we delete your account information, saved routes, bookmarks, search history, and any private or published routes you created from our active database. Backup data may follow separate retention schedules.</p>
           </section>
-          <section id="retention" aria-labelledby="retention-h"><h2 id="retention-h">Storage and retention</h2>
-<div class="pending"><span class="tag">To be confirmed</span><p>Where data is stored and how long it is kept.</p></div>
+          <section id="security" aria-labelledby="security-h"><h2 id="security-h">Keeping data safe</h2>
+            <p>Directionary uses Firebase security rules to control access to stored information.</p>
+            <p>Access is restricted unless explicitly permitted. Users can modify their own data, while published routes are available for other users to read.</p>
+            <p>Authentication is handled through Firebase Authentication.</p>
+            <p>No method of electronic storage or transmission can guarantee absolute security.</p>
           </section>
-          <section id="rights" aria-labelledby="rights-h"><h2 id="rights-h">Your rights</h2>
-<div class="pending"><span class="tag">To be confirmed</span><p>How you can access, correct or withdraw consent for your personal data, reviewed against Singapore’s Personal Data Protection Act (PDPA).</p></div>
+          <section id="rights" aria-labelledby="rights-h"><h2 id="rights-h">Your privacy rights</h2>
+            <p>You can ask to see the personal data we hold about you, ask us to correct it, and withdraw your consent to how we use it, subject to applicable law.</p>
+            <p>To make a request, contact us using the details below.</p>
           </section>
-          <section id="deletion" aria-labelledby="deletion-h"><h2 id="deletion-h">Account deletion</h2>
-<p>Information about deleting your account will be on the <a href="/support/#account-deletion">Support page</a>.</p>
+          <section id="children" aria-labelledby="children-h"><h2 id="children-h">Age</h2>
+            <p>The minimum age to use Directionary is 16, as set out in the <a href="/terms/#age">Terms of Use</a>.</p>
+          </section>
+          <section id="deletion" aria-labelledby="deletion-h"><h2 id="deletion-h">Deleting your account</h2>
+            <p>In-app account deletion is pending implementation.</p>
+            <p>To request account deletion, email <a href="mailto:directionary@guidedogs.org.sg">directionary@guidedogs.org.sg</a> or visit the <a href="/support/#account-deletion">Support page</a>.</p>
+          </section>
+          <section id="changes" aria-labelledby="changes-h"><h2 id="changes-h">Changes to this policy</h2>
+            <p>If this policy changes, we will say so on this page.</p>
           </section>
           <section id="contact" aria-labelledby="contact-h"><h2 id="contact-h">Contact</h2>
-<p>For privacy questions, contact <a href="mailto:directionary@guidedogs.org.sg">directionary@guidedogs.org.sg</a>.</p>
+            <p>For privacy questions or requests, email <a href="mailto:directionary@guidedogs.org.sg">directionary@guidedogs.org.sg</a>.</p>
           </section>
       </div>
     </div>
@@ -90,6 +133,7 @@
           Directionary
         </p>
         <p class="muted">A community-driven route-learning and wayfinding app for people with visual impairments. Developed in collaboration with Guide Dogs Singapore.</p>
+        <p class="footer-credit muted">Originated at <abbr title="National University of Singapore">NUS</abbr><span class="visually-hidden">. </span><span aria-hidden="true"> · </span>Developed in collaboration with Guide Dogs Singapore</p>
       </div>
       <nav aria-label="Site">
         <h2>Directionary</h2>

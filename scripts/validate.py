@@ -20,6 +20,7 @@ ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().pare
 PAGES = [
     "index.html",
     "about/index.html",
+    "agreement/index.html",
     "features/index.html",
     "privacy/index.html",
     "support/index.html",

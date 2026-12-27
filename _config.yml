@@ -1,0 +1,7 @@
+# GitHub Pages: files that stay in the repository but are not published on the website.
+exclude:
+  - docs
+  - README.md
+  - prelaunch
+  - scripts
+  - lychee.toml

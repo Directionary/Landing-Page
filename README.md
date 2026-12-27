@@ -18,11 +18,16 @@ theme toggle. There is no build step and there are no dependencies.
 | `about/index.html` | About, collaboration, principles |
 | `support/index.html` | Support, accessibility feedback, account deletion |
 | `privacy/index.html`, `terms/index.html` | Draft legal pages (footer links) |
+| `privacy/play-store.html` | Same privacy policy at the Google Play URL |
+| `agreement/index.html` | In-app onboarding safety acknowledgement |
+| `docs/developer-handoff.md` | Checklist for the app developer (terms acceptance, reporting, deletion, data inventory) |
 | `styles.css` | Shared styles and design tokens (light and dark) |
 | `assets/theme.js` | Theme toggle + `prefers-color-scheme` auto-detect (stored choice wins, else system; follows system live); stores the choice in `localStorage` |
 | `assets/fonts/` | Self-hosted Inter and a Material Symbols icon subset (see its README) |
 | `assets/` | Logo, header mark and favicons |
 | `CNAME` | Custom domain (`directionary.app`). Do not edit. |
+| `_config.yml` | Keeps internal files (`docs/`, `README.md`, scripts) off the website |
+| `prelaunch/remove-notice.py` | Removes the temporary pre-launch notice |
 
 Links and assets use root-relative paths (`/styles.css`), which work on the custom
 domain and with the local preview below.
@@ -65,12 +70,12 @@ GitHub Pages serves this repo directly (legacy build, `main` / root). Every push
 
 - Store buttons: none yet. The hero shows "Coming soon" until verified Google Play and
   App Store links exist.
-- Privacy Policy and Terms of Use are drafts with sections marked "To be confirmed" /
-  "Legal review". They need the legal operator, actual data practices, Singapore PDPA
-  review and app store requirements before release.
-- Account deletion: the process on `/support/#account-deletion` is not yet confirmed.
-- About page acknowledgements: names, roles and affiliations are provisional. Confirm each
-  with the person, and obtain permission to publish, before launch. To link a name to
-  LinkedIn later, wrap it as shown in the comment above the `.people` list in `about/index.html`
-  (only when a real URL exists).
+- Account deletion: requests are by email (see `/support/#account-deletion`). In-app deletion is not
+  implemented yet; build and test it before release, including photos.
+- About page acknowledgements: confirm each person is happy to be named. To link a name to
+  LinkedIn later, follow the comment above the `.people` list in `about/index.html`.
+- Pre-launch notice: temporary. Remove it before launch with `python3 prelaunch/remove-notice.py`.
+- Legal pages (Terms, Privacy, `/agreement/`): wording follows the team's Google Doc.
+  `/privacy/play-store.html` carries the same policy text as `/privacy/`; change both together.
+- `/agreement/` is not linked from the navigation or footer.
 - Contact: directionary@guidedogs.org.sg

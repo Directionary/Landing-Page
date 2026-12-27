@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Privacy Policy for the Directionary App (Google Play) — Directionary</title>
-  <meta name="description" content="Draft Play Store privacy policy for the Directionary Android app: what data the app collects, why, sharing, security, deletion and contact." />
+  <meta name="description" content="Privacy policy for the Directionary app." />
   <link rel="canonical" href="https://directionary.app/privacy/play-store.html" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Privacy Policy for the Directionary App (Google Play) — Directionary" />
-  <meta property="og:description" content="Draft Play Store privacy policy for the Directionary Android app: what data the app collects, why, sharing, security, deletion and contact." />
+  <meta property="og:description" content="Privacy policy for the Directionary app." />
   <meta property="og:url" content="https://directionary.app/privacy/play-store.html" />
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
@@ -19,6 +19,11 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <!-- prelaunch:start -->
+  <aside class="prelaunch" aria-label="Pre-launch notice">
+    <p class="wrap"><strong>Pre-launch review</strong> — Directionary is undergoing final checks before release. Some information may still change.</p>
+  </aside>
+  <!-- prelaunch:end -->
 
   <header class="site-header">
     <div class="wrap bar">
@@ -43,90 +48,78 @@
   <main id="main">
     <div class="wrap page-head">
       <h1>Privacy Policy — Directionary App (Google Play)</h1>
-      <p class="lede">How the Directionary Android app handles personal information. Use this URL in Play Console.</p>
+      <p class="lede">How personal data is handled in Directionary.</p>
     </div>
     <div class="wrap doc">
-      <div class="notice doc-notice"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M160-400v-80h280v80H160Zm0-160v-80h440v80H160Zm0-160v-80h440v80H160Zm360 560v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q8 9 12.5 20t4.5 22q0 11-4 22.5T863-380L643-160H520Zm300-263-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z"/></svg><div><h2>Draft, not in force</h2><p>This is a working draft for store review, grounded in the current Flutter + Firebase build. It has not had legal review and items marked “To be confirmed” must be confirmed before release. Questions: <a href="mailto:directionary@guidedogs.org.sg">directionary@guidedogs.org.sg</a>.</p></div></div>
       <div class="prose">
-          <section id="summary" aria-labelledby="summary-h"><h2 id="summary-h">Summary</h2>
-<p>Directionary is a community-driven route-learning app for people with visual impairments. You create an account, browse community routes, and contribute routes with directions, clues and landmarks.</p>
-<p>At a glance, the Android app handles:</p>
+          <section id="who" aria-labelledby="who-h"><h2 id="who-h">Who is responsible</h2>
+            <p>This policy explains how personal data is handled when you use the Directionary app and this website.</p>
+            <p>Guide Dogs Singapore (GDS) operates Directionary and is responsible for handling personal data.</p>
+          </section>
+          <section id="collect" aria-labelledby="collect-h"><h2 id="collect-h">What data we collect</h2>
+            <p>When you use Directionary, we collect and process:</p>
             <ul>
-              <li>account identifiers to sign you in (email + password and email sign-in link via Firebase Authentication);</li>
-              <li>content you provide (display name, routes, photos, feedback) stored in Firebase and shared with other users where you publish it;</li>
-              <li>optional device capabilities you grant: precise foreground location, camera / photos, microphone for voice input, notifications, biometric unlock;</li>
-              <li>on-device preferences and tokens, plus release-only crash reports and Firebase analytics.</li>
+              <li><strong>Account information:</strong> Your email address and username. Password authentication is managed by Firebase Authentication, and Directionary does not directly access your password.</li>
+              <li><strong>Location information:</strong> Your device’s GPS location when you use nearby place search. Location information is sent to Google Maps to perform the search. Directionary does not save this search location on your device.</li>
+              <li><strong>Route information:</strong> Starting and ending locations, route descriptions, GPS points and navigation steps. We also collect saved routes, bookmarks, search history and photos you upload.</li>
+              <li><strong>Crash information:</strong> Error information and stack traces collected through Firebase Crashlytics in release versions of the app.</li>
             </ul>
-<p>We do not sell personal data and use no third-party advertising SDKs.</p>
+            <p>Directionary does not currently collect analytics tracking events.</p>
           </section>
-          <section id="responsible" aria-labelledby="responsible-h"><h2 id="responsible-h">Who is responsible</h2>
-<div class="pending"><span class="tag">To be confirmed</span><p>The legal operator and data controller under Singapore’s Personal Data Protection Act (PDPA). Directionary is developed in collaboration with Guide Dogs Singapore; this page does not state who the legal operator is.</p></div>
-          </section>
-          <section id="data-we-collect" aria-labelledby="data-we-collect-h"><h2 id="data-we-collect-h">Data the app collects</h2>
-<p>Permissions are optional. Declining limits only the related feature. There is no background location tracking.</p>
+          <section id="use" aria-labelledby="use-h"><h2 id="use-h">How we use personal data</h2>
+            <p>We use personal data to:</p>
             <ul>
-              <li><strong>Account:</strong> email address, password (transmitted to Firebase Auth, never stored in clear), display name / username, Firebase UID and email-verified flag. Sign-in is email + password and email link (password reset by email). There is no SMS OTP and no Google / Apple sign-in in the current build.</li>
-              <li><strong>Routes you contribute:</strong> origin / destination, descriptions, per-step directions, clues and landmarks, route geometry you author (lat / lng), public vs personal flag, timestamps, owner UID. Published (non-personal) routes are readable by anyone, including signed-out users; personal routes are owner-only. Attribution is by UID only; there is no public profile with display name.</li>
-              <li><strong>Stars, reports, questions:</strong> star counts (public) with per-user star records; bug reports (reasons, description, optional map reference, reporter UID); FAQ questions (request text, reporter UID). Author-only or console-only reads as applicable.</li>
-              <li><strong>Photos (optional):</strong> images you attach to routes (JPEG / PNG / WebP / GIF / HEIF, under 10&nbsp;MB), stored in Firebase Storage. Camera on-device use is otherwise limited to QR scanning.</li>
-              <li><strong>Precise location (permission: ACCESS_FINE_LOCATION, foreground only):</strong> single fix per use to show the map, find nearby points of interest and record route geometry you author. Not collected in the background. Current location is sent to Google Maps Places (Nearby Search / Find Place) for results and cached in memory for 60 seconds only.</li>
-              <li><strong>Microphone (permission: RECORD_AUDIO):</strong> only for voice input you choose; audio is processed to provide transcription. No server-side voice store.</li>
-              <li><strong>Notifications (permission: POST_NOTIFICATIONS):</strong> Firebase Cloud Messaging notification title / body shown via local notifications.</li>
-              <li><strong>Biometric unlock (permission: USE_BIOMETRIC):</strong> verified on-device by the OS only; biometric data never leaves your device and is never sent to us.</li>
-              <li><strong>Support:</strong> messages, bug / accessibility feedback and device details (model, OS, screen reader, app version) you include when you contact us.</li>
-              <li><strong>Device and diagnostics:</strong> on-device preferences and auth session in secure storage (login state, search history up to 10 terms, saved routes, onboarding flags, lockout counters); release-only Firebase Crashlytics reports (error + stack trace); Firebase Analytics app-instance and usage data (automatic screen reporting is off; no custom events are wired in the current build).</li>
+              <li>register and manage your account;</li>
+              <li>save and manage your personal routes and bookmarks;</li>
+              <li>show routes you contribute to the community;</li>
+              <li>provide nearby place searches;</li>
+              <li>respond to your feedback, enquiries and route reports;</li>
+              <li>identify and fix technical issues; and</li>
+              <li>keep the app working and secure.</li>
             </ul>
-<div class="pending"><span class="tag">To be confirmed</span><p>Final auth methods at launch, full Analytics event list if any are added, and FCM token handling. Confirm against the release build and mirror in the Play Data safety form.</p></div>
           </section>
-          <section id="how-we-use" aria-labelledby="how-we-use-h"><h2 id="how-we-use-h">How we use data</h2>
+          <section id="routes" aria-labelledby="routes-h"><h2 id="routes-h">Routes you share</h2>
+            <p><strong>Routes are private when first created and can only be viewed by you.</strong></p>
+            <p>If you choose to publish a route, it becomes visible to all Directionary users, along with your username.</p>
+            <p>Published routes may contain starting and ending locations, GPS points, descriptions and navigation steps. Please do not include your home address, other people’s personal information or other private locations.</p>
+            <p>Routes come from community members and may be incomplete, inaccurate or out of date. See the <a href="/terms/">Terms of Use</a> for the safety limits.</p>
+          </section>
+          <section id="sharing" aria-labelledby="sharing-h"><h2 id="sharing-h">Hosting and third-party services</h2>
+            <p>Directionary uses Google Firebase to store and manage application data, with its database configured in Singapore.</p>
+            <p>The app uses:</p>
             <ul>
-              <li>provide, maintain and secure accounts, routes and the Map Library;</li>
-              <li>display routes you publish to the community;</li>
-              <li>respond to support, accessibility feedback and bug reports;</li>
-              <li>keep the app stable and safe (crash diagnosis, abuse prevention);</li>
-              <li>understand aggregate use to improve accessibility.</li>
+              <li>Firebase Authentication for user authentication;</li>
+              <li>Google Maps for nearby place searches; and</li>
+              <li>Firebase Crashlytics for crash reporting in release versions of the app.</li>
             </ul>
-<p>We process your data with your consent and to perform the service you request, in line with the PDPA.</p>
+            <p>These services are provided by Google and may process information necessary for their respective functions.</p>
           </section>
-          <section id="sharing" aria-labelledby="sharing-h"><h2 id="sharing-h">Sharing and third-party providers</h2>
-<p>We share data only as needed to run the app. Providers process data on our behalf:</p>
-            <ul>
-              <li><strong>Google Firebase</strong> (Authentication, Cloud Firestore, Cloud Storage, Cloud Messaging, Crashlytics, Analytics) — account, content, messaging, crash and usage data; Firestore in <strong>asia-southeast1 (Singapore)</strong>.</li>
-              <li><strong>Google Maps / Play services</strong> (Maps SDK, Places API, location services) — map display and, with your permission, current location and search queries. Subject to Google’s privacy policy.</li>
-              <li><strong>On-device services</strong> — speech recognition, biometric check, secure storage; data stays on your device unless you submit it (e.g. transcribed text in a route).</li>
-            </ul>
-<p>No sale of personal data. No third-party advertising SDKs.</p>
-<div class="pending"><span class="tag">To be confirmed</span><p>Confirm Storage bucket region (target asia-southeast1, fixed at first bucket write) and final processor list before release.</p></div>
+          <section id="storage" aria-labelledby="storage-h"><h2 id="storage-h">How long we keep data</h2>
+            <p>You can remove individual items such as saved routes, stars, photos and search history through the app.</p>
+            <p>We keep account and route information while your account is active. When an account deletion request is completed, we delete your account information, saved routes, bookmarks, search history, and any private or published routes you created from our active database. Backup data may follow separate retention schedules.</p>
           </section>
-          <section id="storage" aria-labelledby="storage-h"><h2 id="storage-h">Storage, retention and security</h2>
-<p>App data is stored in Firebase (Singapore region) and on your device (secure storage for session and preferences). We use transport encryption, Firebase security rules and access controls, and limit access to people who need it.</p>
-<div class="pending"><span class="tag">To be confirmed</span><p>Retention schedule for accounts, routes, photos (note: deleting a route record currently orphans its Storage photos, removable via console only), reports, logs and backups. Must be confirmed before release and match the Data safety form.</p></div>
+          <section id="security" aria-labelledby="security-h"><h2 id="security-h">Keeping data safe</h2>
+            <p>Directionary uses Firebase security rules to control access to stored information.</p>
+            <p>Access is restricted unless explicitly permitted. Users can modify their own data, while published routes are available for other users to read.</p>
+            <p>Authentication is handled through Firebase Authentication.</p>
+            <p>No method of electronic storage or transmission can guarantee absolute security.</p>
           </section>
-          <section id="rights" aria-labelledby="rights-h"><h2 id="rights-h">Your rights and choices</h2>
-            <ul>
-              <li>access, correct or withdraw consent for your personal data by emailing <a href="mailto:directionary@guidedogs.org.sg">directionary@guidedogs.org.sg</a>;</li>
-              <li>manage permissions any time in Android Settings; declining location, camera, microphone or notifications limits only the related feature;</li>
-              <li>edit or unpublish routes you contributed from within the app where available, or by contacting us;</li>
-              <li>contact us about analytics / crash reporting.</li>
-            </ul>
-<p>We respond in line with the PDPA.</p>
+          <section id="rights" aria-labelledby="rights-h"><h2 id="rights-h">Your privacy rights</h2>
+            <p>You can ask to see the personal data we hold about you, ask us to correct it, and withdraw your consent to how we use it, subject to applicable law.</p>
+            <p>To make a request, contact us using the details below.</p>
           </section>
-          <section id="deletion" aria-labelledby="deletion-h"><h2 id="deletion-h">Account and data deletion</h2>
-<p>To request deletion of your account and associated personal data, email <a href="mailto:directionary@guidedogs.org.sg">directionary@guidedogs.org.sg</a> from your account email with the subject “Delete my Directionary account”. See also <a href="/support/#account-deletion">Support — Account deletion</a>.</p>
-<div class="pending"><span class="tag">To be confirmed</span><p>There is currently no in-app account-deletion flow (in-app delete clears only the local session, not the Firebase account). Before release, confirm whether in-app deletion will be added, what is deleted vs retained (e.g. anonymised published routes, safety logs), verification steps and timeframe. Google Play requires this to be accurate and actionable.</p></div>
+          <section id="children" aria-labelledby="children-h"><h2 id="children-h">Age</h2>
+            <p>The minimum age to use Directionary is 16, as set out in the <a href="/terms/#age">Terms of Use</a>.</p>
           </section>
-          <section id="children" aria-labelledby="children-h"><h2 id="children-h">Children</h2>
-<p>Directionary is not directed at children under 13, and we do not knowingly collect their data. If you believe a child has provided data, contact us and we will delete it.</p>
+          <section id="deletion" aria-labelledby="deletion-h"><h2 id="deletion-h">Deleting your account</h2>
+            <p>In-app account deletion is pending implementation.</p>
+            <p>To request account deletion, email <a href="mailto:directionary@guidedogs.org.sg">directionary@guidedogs.org.sg</a> or visit the <a href="/support/#account-deletion">Support page</a>.</p>
           </section>
           <section id="changes" aria-labelledby="changes-h"><h2 id="changes-h">Changes to this policy</h2>
-<p>We will post updates on this page and update the effective date below. Material changes will be notified in the app or by email where appropriate.</p>
+            <p>If this policy changes, we will say so on this page.</p>
           </section>
           <section id="contact" aria-labelledby="contact-h"><h2 id="contact-h">Contact</h2>
-<p>Data protection questions, access / correction / withdrawal requests, and deletion requests: <a href="mailto:directionary@guidedogs.org.sg">directionary@guidedogs.org.sg</a>.</p>
-<p>Related pages: <a href="/privacy/">Privacy Policy</a> (website overview), <a href="/terms/">Terms of Use</a>, <a href="/support/">Support</a>.</p>
-          </section>
-          <section id="effective" aria-labelledby="effective-h"><h2 id="effective-h">Effective date</h2>
-<div class="pending"><span class="tag">To be confirmed</span><p>Effective date and version to be set at release. This draft is dated 28 October 2026 and is not yet effective.</p></div>
+            <p>For privacy questions or requests, email <a href="mailto:directionary@guidedogs.org.sg">directionary@guidedogs.org.sg</a>.</p>
           </section>
       </div>
     </div>
