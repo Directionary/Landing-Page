@@ -124,7 +124,6 @@ p:last-child { margin-bottom: 0; }
 .tag-accent { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
 /* ---------- Header ---------- */
-.site-header { border-bottom: 1px solid var(--border); }
 .bar { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.5rem; row-gap: 0.25rem; padding-block: 0.75rem; }
 
 .brand {
@@ -146,7 +145,7 @@ p:last-child { margin-bottom: 0; }
   color: var(--muted); font-size: 0.9375rem; font-weight: 500; text-decoration: none;
 }
 .nav-links a:hover { background: var(--bg-alt); color: var(--text); }
-.nav-links a[aria-current="page"] { color: var(--text); background: var(--bg-alt); }
+.nav-links a[aria-current="page"] { color: var(--text); text-decoration: underline 2px; text-underline-offset: 0.4em; }
 
 /* Theme toggle: shadcn-style outline icon button */
 .theme-toggle {
@@ -191,10 +190,7 @@ p:last-child { margin-bottom: 0; }
 .hero h1 { margin-bottom: 1rem; max-width: 18ch; }
 .hero .lede { max-width: 36rem; }
 
-.glance {
-  margin: 0; padding: 0.5rem 1.25rem; list-style: none;
-  border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface);
-}
+.glance { margin: 0; padding: 0; list-style: none; }
 .glance li { display: flex; gap: 0.875rem; align-items: flex-start; padding-block: 0.875rem; }
 .glance li + li { border-top: 1px solid var(--border); }
 .glance .icon { margin-top: 0.0625rem; color: var(--muted); }
@@ -202,9 +198,8 @@ p:last-child { margin-bottom: 0; }
 .glance .d { color: var(--muted); font-size: 0.9375rem; }
 
 /* ---------- Feature cards ---------- */
-.cards { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.cards { display: grid; gap: 2rem; margin: 0; padding: 0; list-style: none; }
 @media (min-width: 48rem) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.card { padding: 1.25rem; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); }
 .ic {
   display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-bottom: 1rem;
   border-radius: var(--r-md); background: var(--bg-alt); border: 1px solid var(--border);
@@ -277,15 +272,14 @@ p:last-child { margin-bottom: 0; }
 .notice p { color: var(--muted); font-size: 0.96875rem; }
 .notice p + p { margin-top: 0.5rem; }
 
-.feature-cards { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
-@media (min-width: 48rem) { .feature-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; } }
-.feature-card { padding: 1.75rem; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--bg-alt); }
+.feature-cards { display: grid; gap: 2rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 48rem) { .feature-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .feature-card .ic { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-bottom: 1.25rem; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--border); }
 .feature-card .icon { width: 1.5rem; height: 1.5rem; }
 .feature-card h2 { margin-bottom: 0.5rem; font-size: 1.1875rem; line-height: 1.35; letter-spacing: -0.01em; }
 .feature-card p { color: var(--text-2); }
 
-.info-card { max-width: 48rem; padding: 1.5rem 1.75rem; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--bg-alt); }
+.info-card { max-width: 48rem; padding: 1.5rem 1.75rem; border-radius: var(--r-lg); background: var(--bg-alt); }
 .info-card p { color: var(--text-2); font-size: 0.96875rem; }
 
 .terms-list--plain > div + div { border-top: 0; }
@@ -300,6 +294,9 @@ p:last-child { margin-bottom: 0; }
 @media (min-width: 48rem) { .principles-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); } }
 
 /* Acknowledgements */
+/* About page only: a gentler alternating background. */
+main:has(.principles-3) > .band { background: color-mix(in srgb, var(--bg-alt) 55%, var(--bg)); }
+
 .people { margin: 0; }
 .people dt { font-weight: 600; }
 .people dd { margin: 0; color: var(--text-2); }
