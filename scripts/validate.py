@@ -243,7 +243,6 @@ def main() -> int:
 
     pages = discover_pages()
     id_cache: dict[str, set[str]] = {}
-    prose_cache: dict[str, str | None] = {}
 
     def ids_of(rel: str) -> set[str]:
         if rel not in id_cache:
@@ -255,7 +254,6 @@ def main() -> int:
         page = ROOT / page_rel
         try:
             col = parse(page)
-            prose_cache[page_rel] = parse_prose(page).prose
         except Exception as e:  # noqa: BLE001
             errors.append(f"{page_rel}: unparsable HTML: {e}")
             continue
@@ -288,14 +286,13 @@ def main() -> int:
                     f"{page_rel}:{line}: internal link {ref!r} must use https"
                 )
             if (
-                link.target_rel is not None
-                and link.target_is_page
+                link.target_is_page
                 and link.path
                 and not link.path.endswith("/")
             ):
                 errors.append(
-                    f"{page_rel}:{line}: internal page link {ref!r} must end with '/' "
-                    "so it does not redirect through HTTP"
+                    f"{page_rel}:{line}: internal page link {ref!r} must use its "
+                    "canonical trailing-slash URL"
                 )
             if not (ROOT / link.target_rel).is_file():
                 errors.append(
@@ -313,11 +310,20 @@ def main() -> int:
         if not (ROOT / left).is_file() or not (ROOT / right).is_file():
             continue
         pair_ok = True
+        prose = {}
         for rel in (left, right):
-            if prose_cache.get(rel) is None:
+            try:
+                value = parse_prose(ROOT / rel).prose
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"{rel}: unparsable HTML: {e}")
+                pair_ok = False
+                continue
+            if value is None:
                 errors.append(f"{rel}: missing or unclosed .prose block")
                 pair_ok = False
-        if pair_ok and prose_cache[left] != prose_cache[right]:
+                continue
+            prose[rel] = value
+        if pair_ok and prose[left] != prose[right]:
             errors.append(f"{left} and {right} must carry the same policy text")
 
     for e in errors:
