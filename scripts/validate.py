@@ -10,7 +10,7 @@ Checks:
   - internal same-site links use https and directory links end with '/'
   - paired legal pages carry the same policy prose
 External http(s)/mailto:/tel:/data: links are skipped (lychee territory).
-Exit 1 on any error; warnings go to stdout but do not fail.
+Exit 1 on any error.
 """
 import sys
 from dataclasses import dataclass
@@ -53,11 +53,6 @@ def discover_pages():
     return sorted(pages)
 
 
-def tag_token(tag, attrs):
-    rendered = " ".join(f'{key}="{value}"' for key, value in sorted(attrs))
-    return f"<{tag} {rendered}>" if rendered else f"<{tag}>"
-
-
 class Collector(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -67,10 +62,7 @@ class Collector(HTMLParser):
         self.metas = []
         self.html_lang = None
         self.title = None
-        self.prose = None
         self._in_title = False
-        self._prose_parts = None
-        self._prose_div_depth = 0
 
     def handle_starttag(self, tag, attrs):
         d = dict(attrs)
@@ -95,30 +87,14 @@ class Collector(HTMLParser):
             self.scripts.append((d["src"], pos))
         if d.get("id"):
             self.ids.add(d["id"])
-        if self._prose_parts is not None:
-            self._prose_parts.append(tag_token(tag, attrs))
-            if tag == "div":
-                self._prose_div_depth += 1
-        elif tag == "div" and "prose" in (d.get("class") or "").split():
-            self._prose_parts = [tag_token(tag, attrs)]
-            self._prose_div_depth = 1
 
     def handle_data(self, data):
         if self._in_title:
             self.title = (self.title or "") + data
-        if self._prose_parts is not None:
-            self._prose_parts.append(data)
 
     def handle_endtag(self, tag):
         if tag == "title":
             self._in_title = False
-        if self._prose_parts is not None:
-            self._prose_parts.append(f"</{tag}>")
-            if tag == "div":
-                self._prose_div_depth -= 1
-                if self._prose_div_depth == 0:
-                    self.prose = " ".join("".join(self._prose_parts).split())
-                    self._prose_parts = None
 
 
 def parse(page: Path) -> Collector:
@@ -127,12 +103,62 @@ def parse(page: Path) -> Collector:
     return c
 
 
+class ProseCollector(HTMLParser):
+    """Capture visible policy prose: tags, text and link targets only."""
+
+    def __init__(self):
+        super().__init__()
+        self.prose = None
+        self._parts = None
+        self._div_depth = 0
+
+    @staticmethod
+    def _start_token(tag, attrs):
+        if tag == "a":
+            href = dict(attrs).get("href")
+            if href:
+                return f'<a href="{href}">'
+        return f"<{tag}>"
+
+    def handle_starttag(self, tag, attrs):
+        classes = (dict(attrs).get("class") or "").split()
+        if self._parts is not None:
+            self._parts.append(self._start_token(tag, attrs))
+            if tag == "div":
+                self._div_depth += 1
+        elif tag == "div" and "prose" in classes:
+            self._parts = []
+            self._div_depth = 1
+
+    def handle_data(self, data):
+        if self._parts is not None:
+            self._parts.append(data)
+
+    def handle_endtag(self, tag):
+        if self._parts is None:
+            return
+        if tag == "div" and self._div_depth == 1:
+            self.prose = " ".join("".join(self._parts).split())
+            self._parts = None
+            self._div_depth = 0
+            return
+        self._parts.append(f"</{tag}>")
+        if tag == "div":
+            self._div_depth -= 1
+
+
+def parse_prose(page: Path) -> ProseCollector:
+    parser = ProseCollector()
+    parser.feed(page.read_text(encoding="utf-8"))
+    return parser
+
+
 @dataclass
 class Link:
     kind: str  # "void", "external", "invalid", or "internal"
     path: str = ""
     fragment: str = ""
-    target_rel: str | None = None
+    target_rel: str = ""
     target_is_page: bool = False
     secure: bool = True
     error: str = ""
@@ -159,7 +185,7 @@ def resolve_target_path(path: str, page_rel: str):
 
 def classify_ref(ref: str, page_rel: str, site_host: str) -> Link:
     value = ref.strip()
-    if not value or value.lower().startswith(("mailto:", "tel:", "data:")):
+    if not value:
         return Link("void")
     try:
         parsed = urlsplit(value)
@@ -201,7 +227,6 @@ def classify_ref(ref: str, page_rel: str, site_host: str) -> Link:
 
 def main() -> int:
     errors: list[str] = []
-    warnings: list[str] = []
 
     for rel in REQUIRED:
         if not (ROOT / rel).is_file():
@@ -230,10 +255,10 @@ def main() -> int:
         page = ROOT / page_rel
         try:
             col = parse(page)
+            prose_cache[page_rel] = parse_prose(page).prose
         except Exception as e:  # noqa: BLE001
             errors.append(f"{page_rel}: unparsable HTML: {e}")
             continue
-        prose_cache[page_rel] = col.prose
         if col.html_lang != "en":
             errors.append(f"{page_rel}: <html lang> must be 'en'")
         if not (col.title or "").strip():
@@ -272,8 +297,6 @@ def main() -> int:
                     f"{page_rel}:{line}: internal page link {ref!r} must end with '/' "
                     "so it does not redirect through HTTP"
                 )
-            if link.target_rel is None:
-                continue
             if not (ROOT / link.target_rel).is_file():
                 errors.append(
                     f"{page_rel}:{line}: broken {attr}={ref!r} -> {link.target_rel!r} missing"
@@ -299,8 +322,6 @@ def main() -> int:
 
     for e in errors:
         print(f"ERROR {e}")
-    for w in warnings:
-        print(f"WARN {w}")
     print(f"checked {len(pages)} pages, {len(errors)} error(s)")
     return 1 if errors else 0
 
