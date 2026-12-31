@@ -23,6 +23,7 @@ PAGES = [
     "agreement/index.html",
     "features/index.html",
     "privacy/index.html",
+    "privacy/play-store.html",
     "support/index.html",
     "terms/index.html",
 ]
@@ -148,9 +149,21 @@ def main() -> int:
         if "theme.js" not in raw:
             errors.append(f"{page_rel}: missing theme.js script tag")
         for attr, ref, line in col.refs:
+            if ref.startswith("http://directionary.app"):
+                errors.append(f"{page_rel}:{line}: internal link {ref!r} must use https")
             target_rel, frag = resolve_target(ref, page_rel)
             if target_rel is None:
                 continue
+            path_part = ref.split("?", 1)[0].split("#", 1)[0]
+            if (
+                path_part.startswith("/")
+                and target_rel.endswith("/index.html")
+                and not path_part.endswith("/")
+            ):
+                errors.append(
+                    f"{page_rel}:{line}: internal page link {ref!r} must end with '/' "
+                    "so it does not redirect through HTTP"
+                )
             if not (ROOT / target_rel).is_file():
                 errors.append(f"{page_rel}:{line}: broken {attr}={ref!r} -> {target_rel!r} missing")
                 continue
@@ -159,6 +172,16 @@ def main() -> int:
                 errors.append(
                     f"{page_rel}:{line}: {attr}={ref!r} fragment #{frag} not found in {target_rel}"
                 )
+
+    def prose_of(rel: str):
+        raw = (ROOT / rel).read_text(encoding="utf-8")
+        match = re.search(r'<div class="prose">(.*?)</div>', raw, re.S)
+        return re.sub(r"\s+", " ", match.group(1)).strip() if match else None
+
+    if prose_of("privacy/index.html") != prose_of("privacy/play-store.html"):
+        errors.append(
+            "privacy/index.html and privacy/play-store.html must carry the same policy text"
+        )
 
     for e in errors:
         print(f"ERROR {e}")

@@ -66,12 +66,19 @@ they run under `act` locally; `.actrc` pins the `ubuntu-latest` image to
 GitHub Pages serves this repo directly (legacy build, `main` / root). Every push to
 `main` redeploys automatically. Work on a feature branch and merge through a pull request.
 
+The domain is proxied through Cloudflare. GitHub Pages cannot issue its own certificate
+while the proxy is on, so its "Enforce HTTPS" setting cannot be enabled. Cloudflare must
+redirect HTTP to HTTPS and keep redirects on HTTPS. Internal page links must use trailing
+slashes (`/terms/`, not `/terms`) so they do not hit the origin redirect; `scripts/validate.py`
+checks this.
+
 ## Launch requirements
 
 - Store buttons: none yet. The hero shows "Coming soon" until verified Google Play and
   App Store links exist.
 - Account deletion: requests are by email (see `/support/#account-deletion`). In-app deletion is not
-  implemented yet; build and test it before release, including photos.
+  implemented yet; build and test it before release. The current app has no photo upload UI. If photo
+  uploads are added, test deletion of uploaded files too.
 - About page acknowledgements: confirm each person is happy to be named. To link a name to
   LinkedIn later, follow the comment above the `.people` list in `about/index.html`.
 - Pre-launch notice: temporary. Remove it before launch with `python3 prelaunch/remove-notice.py`.
