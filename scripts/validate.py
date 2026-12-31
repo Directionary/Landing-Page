@@ -12,7 +12,6 @@ Checks:
 External http(s)/mailto:/tel:/data: links are skipped (lychee territory).
 Exit 1 on any error; warnings go to stdout but do not fail.
 """
-import re
 import sys
 from dataclasses import dataclass
 from html.parser import HTMLParser
@@ -145,25 +144,17 @@ def resolve_target_path(path: str, page_rel: str):
         rel = path.lstrip("/")
         if rel == "":
             return "index.html", True
-        candidate = ROOT / rel
-        if candidate.is_dir():
-            return f"{rel.rstrip('/')}/index.html", True
-        try:
-            target_rel = candidate.resolve().relative_to(ROOT.resolve()).as_posix()
-        except ValueError:
-            return None, False
-        return target_rel, target_rel.endswith("/index.html")
-
-    base = (ROOT / page_rel).parent
-    target = (base / path).resolve()
+        target = ROOT / rel
+    else:
+        target = ((ROOT / page_rel).parent / path).resolve()
     try:
-        relative = target.relative_to(ROOT.resolve())
+        relative = target.resolve().relative_to(ROOT.resolve())
     except ValueError:
         return None, False
     target_rel = relative.as_posix()
     if target.is_dir():
         return f"{target_rel.rstrip('/')}/index.html", True
-    return target_rel, target_rel.endswith("/index.html")
+    return target_rel, target_rel == "index.html" or target_rel.endswith("/index.html")
 
 
 def classify_ref(ref: str, page_rel: str, site_host: str) -> Link:
@@ -275,7 +266,7 @@ def main() -> int:
                 link.target_rel is not None
                 and link.target_is_page
                 and link.path
-                and not link.path.endswith(("/", "index.html"))
+                and not link.path.endswith("/")
             ):
                 errors.append(
                     f"{page_rel}:{line}: internal page link {ref!r} must end with '/' "

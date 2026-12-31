@@ -13,7 +13,10 @@ CSS = re.compile(r"\n?/\* prelaunch:start \*/.*?/\* prelaunch:end \*/\n", re.S)
 pages = sorted(
     path
     for path in root.rglob("*.html")
-    if not any(part.startswith(".") for part in path.relative_to(root).parts)
+    if not any(
+        part in {".git", "node_modules"} or part.startswith(".")
+        for part in path.relative_to(root).parts
+    )
 )
 
 for path in [*pages, root / "styles.css"]:
