@@ -20,7 +20,7 @@ Documentation only. For the app developer. The Privacy Policy and Terms of Use o
 
 ## 4. Account deletion
 - [ ] Confirm whether a user can start account deletion inside the app (app store policies expect this when accounts can be created; check current Apple and Google wording).
-- [ ] Implement and test deletion of all associated personal data, including private and published routes. The current app has no photo upload UI; include uploaded photos if that feature is added. Until then requests go by email to `directionary@guidedogs.org.sg`.
+- [ ] Implement and test deletion of all associated personal data, including private and published routes, reports and FAQ questions linked to the account. The current app has no photo upload UI; include uploaded photos if that feature is added. Until then requests go by email to `directionary@guidedogs.org.sg`.
 - [x] Policy decision: deleted data is not kept for a separate retention period.
 - [ ] Confirm the live Firebase project's backup settings match that decision, and confirm how requesters are verified.
 
@@ -35,12 +35,12 @@ Complete this table from the app and its backend, then use it to finish the Priv
 | Routes, directions, clues, landmarks (text) | | | | | |
 | Audio, photos or other files in routes | | | | | |
 | Location (foreground / background) | | | | | |
-| Feedback and bug reports | | | | | |
+| Feedback, bug reports and FAQ questions | | | | | |
 | Analytics / crash reporting (tool names) | | | | | |
 | Push notification tokens | | | | | |
 | Third-party services that process data | | | | | |
 
-Current build notes: the app has no photo upload UI. Firebase Storage rules exist for a future photo feature, and that feature must delete uploaded photos when a route or account is deleted. The app does not currently call `getToken` or store push notification tokens on the server. Confirm that again if push sending is added.
+Current build notes: the app has no photo upload UI. Firebase Storage rules exist for a future photo feature, and that feature must delete uploaded photos when a route or account is deleted. The app initializes Firebase Messaging for foreground notifications but does not call `getToken` or store push notification tokens on the server. Confirm that again if push sending is added.
 
 - [ ] Hosting provider and region(s); any transfer outside Singapore.
 - [ ] Security measures that are actually in place (list only what is verified).
