@@ -61,26 +61,39 @@
             <ul>
               <li><strong>Account information:</strong> Your email address and username. Password authentication is managed by Firebase Authentication, and Directionary does not directly access your password.</li>
               <li><strong>Location information:</strong> Your device’s GPS location when you use nearby place search. Location information is sent to Google Maps to perform the search. Directionary does not save this search location on your device.</li>
-              <li><strong>Route information:</strong> Starting and ending locations, route descriptions, GPS points and navigation steps. We also collect saved routes, bookmarks, search history and photos you upload.</li>
+              <li><strong>Route information:</strong> Starting and ending locations, route descriptions, GPS points and navigation steps.</li>
+              <li><strong>Reports and questions:</strong> When you send a bug report, route report or question through the app, we collect the text you enter and your account ID.</li>
+              <li><strong>Usage information:</strong> We use Firebase Analytics to collect information about how the app is used.</li>
               <li><strong>Crash information:</strong> Error information and stack traces collected through Firebase Crashlytics in release versions of the app.</li>
             </ul>
-            <p>Directionary does not currently collect analytics tracking events.</p>
+            <p>The app does not currently support photo uploads or store push notification tokens on our servers. If we add photo uploads later, we will update this policy and delete uploaded photos when a route or account is deleted.</p>
+          </section>
+          <section id="permissions" aria-labelledby="permissions-h"><h2 id="permissions-h">Device permissions</h2>
+            <p>The app asks for these device permissions when you use the related features:</p>
+            <ul>
+              <li><strong>Location:</strong> to find nearby places when you use nearby search.</li>
+              <li><strong>Microphone:</strong> to use voice search.</li>
+              <li><strong>Notifications:</strong> to show notifications from Directionary.</li>
+              <li><strong>Biometric authentication:</strong> if you turn on biometric unlock, your device checks your fingerprint or face. Directionary does not receive your biometric data.</li>
+            </ul>
+            <p>The app does not currently use the camera. You can change these permissions in your device settings. Some features may not work if you turn a permission off.</p>
           </section>
           <section id="use" aria-labelledby="use-h"><h2 id="use-h">How we use personal data</h2>
             <p>We use personal data to:</p>
             <ul>
               <li>register and manage your account;</li>
-              <li>save and manage your personal routes and bookmarks;</li>
+              <li>create, save and manage routes;</li>
               <li>show routes you contribute to the community;</li>
               <li>provide nearby place searches;</li>
               <li>respond to your feedback, enquiries and route reports;</li>
-              <li>identify and fix technical issues; and</li>
+              <li>identify and fix technical issues;</li>
+              <li>understand how the app is used and improve it; and</li>
               <li>keep the app working and secure.</li>
             </ul>
           </section>
           <section id="routes" aria-labelledby="routes-h"><h2 id="routes-h">Routes you share</h2>
             <p><strong>Routes are private when first created and can only be viewed by you.</strong></p>
-            <p>If you choose to publish a route, it becomes visible to all Directionary users, along with your username.</p>
+            <p>If you choose to publish a route, it becomes visible to all Directionary users. Published routes do not show your username.</p>
             <p>Published routes may contain starting and ending locations, GPS points, descriptions and navigation steps. Please do not include your home address, other people’s personal information or other private locations.</p>
             <p>Routes come from community members and may be incomplete, inaccurate or out of date. See the <a href="/terms/">Terms of Use</a> for the safety limits.</p>
           </section>
@@ -88,15 +101,18 @@
             <p>Directionary uses Google Firebase to store and manage application data, with its database configured in Singapore.</p>
             <p>The app uses:</p>
             <ul>
-              <li>Firebase Authentication for user authentication;</li>
-              <li>Google Maps for nearby place searches; and</li>
+              <li>Firebase Authentication for user authentication.</li>
+              <li>Google Maps for nearby place searches.</li>
+              <li>Firebase Analytics for app usage information.</li>
+              <li>Firebase Cloud Messaging to receive notifications.</li>
               <li>Firebase Crashlytics for crash reporting in release versions of the app.</li>
             </ul>
             <p>These services are provided by Google and may process information necessary for their respective functions.</p>
           </section>
           <section id="storage" aria-labelledby="storage-h"><h2 id="storage-h">How long we keep data</h2>
-            <p>You can remove individual items such as saved routes, stars, photos and search history through the app.</p>
-            <p>We keep account and route information while your account is active. When an account deletion request is completed, we delete your account information, saved routes, bookmarks, search history, and any private or published routes you created from our active database. Backup data may follow separate retention schedules.</p>
+            <p>You can remove saved routes, stars and search history in the app. Saved routes and search history are stored on your device. Clearing the app data or uninstalling the app removes the stored copies.</p>
+            <p>We keep account and route information while your account is active. When an account deletion request is completed, we delete your account information, reports and questions linked to your account, and any private or published routes you created from our active database and storage.</p>
+            <p>Our policy is not to keep deleted data for a separate retention period.</p>
           </section>
           <section id="security" aria-labelledby="security-h"><h2 id="security-h">Keeping data safe</h2>
             <p>Directionary uses Firebase security rules to control access to stored information.</p>

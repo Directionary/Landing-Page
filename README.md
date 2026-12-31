@@ -49,10 +49,11 @@ python3 scripts/validate.py .
 npx --yes htmlhint@1.9.2 "**/*.html"
 ```
 
-`scripts/validate.py` needs only the Python standard library. It verifies required
-files, the `CNAME` hostname, per-page `lang` / `title` / `viewport` /
-`theme-color` / `theme.js`, and that every internal link and asset resolves
-(including `#fragment` ids). `.htmlhintrc` holds the HTML lint rules.
+`scripts/validate.py` needs only the Python standard library. It discovers every HTML
+page and verifies required files, the `CNAME` hostname, per-page `lang` / `title` /
+`viewport` / `theme-color` / `theme.js`, internal links and assets (including
+`#fragment` ids), HTTPS and trailing-slash rules for internal page links, and that
+paired legal pages carry the same policy prose. `.htmlhintrc` holds the HTML lint rules.
 
 CI (`.github/workflows/ci.yml`) runs validate + HTML lint on pushes and pull
 requests to `main`. Heavier scans live in `.github/workflows/scan.yml`: gitleaks
@@ -66,12 +67,19 @@ they run under `act` locally; `.actrc` pins the `ubuntu-latest` image to
 GitHub Pages serves this repo directly (legacy build, `main` / root). Every push to
 `main` redeploys automatically. Work on a feature branch and merge through a pull request.
 
+The domain is proxied through Cloudflare. GitHub Pages cannot issue its own certificate
+while the proxy is on, so its "Enforce HTTPS" setting cannot be enabled. Cloudflare must
+redirect HTTP to HTTPS and keep redirects on HTTPS. Internal page links must use trailing
+slashes (`/terms/`, not `/terms`) so they do not hit the origin redirect; `scripts/validate.py`
+checks this.
+
 ## Launch requirements
 
 - Store buttons: none yet. The hero shows "Coming soon" until verified Google Play and
   App Store links exist.
 - Account deletion: requests are by email (see `/support/#account-deletion`). In-app deletion is not
-  implemented yet; build and test it before release, including photos.
+  implemented yet; build and test it before release, including routes, reports and FAQ questions. The
+  current app has no photo upload UI. If photo uploads are added, test deletion of uploaded files too.
 - About page acknowledgements: confirm each person is happy to be named. To link a name to
   LinkedIn later, follow the comment above the `.people` list in `about/index.html`.
 - Pre-launch notice: temporary. Remove it before launch with `python3 prelaunch/remove-notice.py`.
