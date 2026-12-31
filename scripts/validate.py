@@ -63,6 +63,7 @@ class Collector(HTMLParser):
     def __init__(self):
         super().__init__()
         self.refs = []  # (attr, value, line)
+        self.scripts = []  # (src, line)
         self.ids = set()
         self.metas = []
         self.html_lang = None
@@ -91,6 +92,8 @@ class Collector(HTMLParser):
             self.refs.append(("href", d["href"], pos))
         if tag in ("img", "script", "source") and d.get("src"):
             self.refs.append(("src", d["src"], pos))
+        if tag == "script" and d.get("src"):
+            self.scripts.append((d["src"], pos))
         if d.get("id"):
             self.ids.add(d["id"])
         if self._prose_parts is not None:
@@ -127,64 +130,73 @@ def parse(page: Path) -> Collector:
 
 @dataclass
 class Link:
-    kind: str  # "void", "external", or "internal"
+    kind: str  # "void", "external", "invalid", or "internal"
     path: str = ""
     fragment: str = ""
     target_rel: str | None = None
     target_is_page: bool = False
     secure: bool = True
+    error: str = ""
+
+
+def resolve_target_path(path: str, page_rel: str):
+    """Return (repo-relative target, is_page_index) or (None, False) if it escapes."""
+    if path.startswith("/"):
+        rel = path.lstrip("/")
+        if rel == "":
+            return "index.html", True
+        candidate = ROOT / rel
+        if candidate.is_dir():
+            return f"{rel.rstrip('/')}/index.html", True
+        try:
+            target_rel = candidate.resolve().relative_to(ROOT.resolve()).as_posix()
+        except ValueError:
+            return None, False
+        return target_rel, target_rel.endswith("/index.html")
+
+    base = (ROOT / page_rel).parent
+    target = (base / path).resolve()
+    try:
+        relative = target.relative_to(ROOT.resolve())
+    except ValueError:
+        return None, False
+    target_rel = relative.as_posix()
+    if target.is_dir():
+        return f"{target_rel.rstrip('/')}/index.html", True
+    return target_rel, target_rel.endswith("/index.html")
 
 
 def classify_ref(ref: str, page_rel: str, site_host: str) -> Link:
     value = ref.strip()
-    if not value or value.startswith("#") or value.lower().startswith(
-        ("mailto:", "tel:", "data:")
-    ):
+    if not value or value.lower().startswith(("mailto:", "tel:", "data:")):
         return Link("void")
+    try:
+        parsed = urlsplit(value)
+    except ValueError:
+        return Link("invalid", error="is not a valid URL")
+    scheme = parsed.scheme.lower()
+    if scheme in ("mailto", "tel", "data"):
+        return Link("void")
+    if scheme and scheme not in ("http", "https"):
+        return Link("invalid", error="uses an unsupported link scheme")
 
-    parsed = urlsplit(value)
     host = (parsed.hostname or "").lower()
     secure = True
-    if parsed.netloc or parsed.scheme:
+    if parsed.netloc or scheme:
         if host != site_host.lower():
             return Link("external")
-        if parsed.scheme.lower() != "https":
+        if scheme != "https":
             secure = False
         path = parsed.path or "/"
     else:
         path = parsed.path
 
-    target_rel = None
-    target_is_page = False
     if path:
-        if path.startswith("/"):
-            rel = path.lstrip("/")
-            if rel == "":
-                target_rel = "index.html"
-                target_is_page = True
-            else:
-                p = ROOT / rel
-                if p.is_dir():
-                    target_rel = f"{rel.rstrip('/')}/index.html"
-                    target_is_page = True
-                else:
-                    target_rel = rel
-                    target_is_page = target_rel.endswith("/index.html")
-        else:
-            base = (ROOT / page_rel).parent
-            target = (base / path).resolve()
-            try:
-                relative = target.relative_to(ROOT.resolve())
-            except ValueError:
-                return Link("external")
-            if target.is_dir():
-                target_rel = f"{relative.as_posix().rstrip('/')}/index.html"
-                target_is_page = True
-            else:
-                target_rel = relative.as_posix()
-                target_is_page = target_rel.endswith("/index.html")
+        target_rel, target_is_page = resolve_target_path(path, page_rel)
+        if target_rel is None:
+            return Link("invalid", error="leaves the site root")
     else:
-        target_rel = page_rel
+        target_rel, target_is_page = page_rel, False
 
     return Link(
         kind="internal",
@@ -235,15 +247,24 @@ def main() -> int:
             errors.append(f"{page_rel}: <html lang> must be 'en'")
         if not (col.title or "").strip():
             errors.append(f"{page_rel}: missing <title>")
-        raw = page.read_text(encoding="utf-8")
-        if 'name="viewport"' not in raw:
-            errors.append(f"{page_rel}: missing viewport meta")
-        if 'name="theme-color"' not in raw:
-            errors.append(f"{page_rel}: missing theme-color meta")
-        if "theme.js" not in raw:
-            errors.append(f"{page_rel}: missing theme.js script tag")
+        for meta_key in ("viewport", "theme-color"):
+            if not any(
+                key == meta_key and (content or "").strip()
+                for key, content, _ in col.metas
+            ):
+                errors.append(f"{page_rel}: missing {meta_key} meta")
+        if not any(
+            classify_ref(src, page_rel, site_host).target_rel == "assets/theme.js"
+            for src, _ in col.scripts
+        ):
+            errors.append(f"{page_rel}: missing script tag for theme.js")
         for attr, ref, line in col.refs:
             link = classify_ref(ref, page_rel, site_host)
+            if link.kind == "invalid":
+                errors.append(
+                    f"{page_rel}:{line}: {attr}={ref!r} {link.error}"
+                )
+                continue
             if link.kind != "internal":
                 continue
             if not link.secure:
